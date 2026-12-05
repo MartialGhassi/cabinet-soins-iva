@@ -1,0 +1,48 @@
+/* Palette 60 / 30 / 10 (décision de Marxs, 05/12/2026) :
+     60 % crème        : prestations, formation, galerie, contact, page de vérification
+     30 % bleu marine  : en-tête, héros, bande d'autorisation, pied de page,
+                         carte « Hospitalisation », encart de vérification, pastilles d'icônes
+     10 % corail       : UNIQUEMENT les boutons à cliquer
+   Exception demandée : WhatsApp garde son vert (#25D366).
+
+   Contrastes vérifiés (WCAG) :
+     crème #F6EEDF sur marine #0B1F36 ........ 14,4:1
+     crème atténuée #D3C8B4 sur #12304F ....... 8,1:1
+     marine #0B1F36 sur corail #FF7B61 ........ 6,5:1   ← texte des boutons
+     gris-marine #44566E sur crème ............ 6,5:1
+     marine #0B1F36 sur vert #25D366 .......... 8,4:1
+   INTERDIT : texte blanc ou crème sur corail (2,5:1). */
+:root {
+  /* 30 % — bleu marine */
+  --navy-900: #0B1F36;
+  --navy-800: #12304F;
+  --navy-700: #1C4268;   /* surfaces posées sur le marine */
+
+  /* 60 % — crème */
+  --cream: #F6EEDF;
+  --cream-100: #FBF7EF;  /* cartes sur fond crème */
+  --cream-300: #E6D9C2;  /* filets, bordures */
+  --cream-mute: #D3C8B4; /* texte secondaire sur marine */
+
+  /* 10 % — corail : boutons seulement */
+  --coral: #FF7B61;
+  --coral-hover: #FF927C;
+
+  /* Hors palette, à usage précis */
+  --whatsapp: #25D366;
+  --ink-mute: #44566E;   /* texte secondaire sur crème */
+  --ok: #137a43;         /* verdicts de verif.html */
+  --bad: #b3261e;
+
+  --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --w-normal: 400;
+  --w-bold: 700;
+
+  --radius: 18px;
+  --radius-lg: 28px;
+  --tap: 48px;           /* cible tactile minimale */
+  --header-h: 72px;
+  --wrap: 1180px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: 0 22px 44px -26px rgb(11 31 54 / .55);
+}
