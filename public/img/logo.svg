@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t">
+  <title id="t">Logo du Cabinet de soins I.V.A</title>
+  <!-- Redessin d'après _reference/logo-photo-original.jpeg : À VALIDER par la cliente côte à côte. -->
+  <defs>
+    <path id="arc" d="M19 100a81 81 0 0 1 162 0"/>
+  </defs>
+  <!-- anneau pétrole avec liseré -->
+  <circle cx="100" cy="100" r="98" fill="#034562" stroke="#043E52" stroke-width="2"/>
+  <circle cx="100" cy="100" r="71.5" fill="none" stroke="#30769A" stroke-width="2"/>
+  <!-- disque cyan -->
+  <circle cx="100" cy="100" r="68" fill="#6FC4DE"/>
+  <!-- croix bleue -->
+  <path fill="#044E74" d="M83 50h34v34h36v35h-36v35H83v-35H47V84h36z"/>
+  <!-- formes blanches incurvées -->
+  <path fill="#fff" d="M83 50h34v34c-7 19-33 30-70 35 19-9 33-19 36-35z"/>
+  <path fill="#fff" d="M153 84c-25 3-58 13-70 35v35h34v-35c5-16 17-27 36-35z"/>
+  <!-- points latéraux -->
+  <circle cx="26" cy="143" r="5.5" fill="#fff"/>
+  <circle cx="174" cy="143" r="5.5" fill="#fff"/>
+  <!-- textes -->
+  <g fill="#fff" font-family="Figtree, Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text font-size="17" letter-spacing="1.2"><textPath href="#arc" startOffset="50%">CABINET DE SOINS</textPath></text>
+    <text x="100" y="189" font-size="16" font-weight="700" letter-spacing="1">I.V.A</text>
+  </g>
+</svg>
