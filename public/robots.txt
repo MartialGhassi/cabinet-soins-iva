@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /v/
+Disallow: /verif.html
+Disallow: /en/verif.html
+
+Sitemap: https://cabinetdesoinsiva.com/sitemap.xml
