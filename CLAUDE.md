@@ -61,26 +61,31 @@ Règle : toute information importante est atteignable en **un tap** depuis l'acc
 
 ## 5. Système de design
 
-Palette tirée des pixels du logo (pétrole-turquoise, **pas** le bleu roi de l'ancien site) :
+**Palette 60/30/10 (décision de Marxs, 05/12/2026)** — remplace l'ancienne palette
+pétrole/ambre. Bleu marine + crème + corail ; source : `src/styles/tokens.css`.
 
 ```css
 :root{
-  --petrol-900:#043E52;  /* pied de page, ombres       */
-  --petrol-800:#034562;  /* couleur principale, titres */
-  --blue-700:#044E74;    /* boutons pleins, liens      */
-  --blue-500:#30769A;    /* états secondaires          */
-  --cyan-300:#6FC4DE;    /* fonds de section           */
-  --sun:#F2B632;         /* accent unique : Appeler, WhatsApp */
+  /* 60 % crème : prestations, formation, galerie, contact, page de vérification */
+  --cream:#F6EEDF; --cream-100:#FBF7EF; --cream-300:#E6D9C2; --cream-mute:#D3C8B4;
+  /* 30 % bleu marine : en-tête, héros, bande d'autorisation, pied de page */
+  --navy-900:#0B1F36; --navy-800:#12304F; --navy-700:#1C4268;
+  /* 10 % corail : UNIQUEMENT les boutons à cliquer */
+  --coral:#FF7B61;
+  /* Exception : WhatsApp garde son vert */
+  --whatsapp:#25D366;
 }
 ```
 
-Contrastes vérifiés : `#034562`/blanc 10,34:1 ; `#044E74`/blanc 8,95:1 ;
-`#034562` sur `#6FC4DE` 5,23:1 ; `#034562` sur `#F2B632` 5,67:1.
-**Interdit : texte blanc sur `--sun` (1,82:1).** Texte sur ambre = `--petrol-800`.
+Contrastes vérifiés : crème/marine 14,4:1 ; marine sur corail 6,5:1 ; marine sur vert
+WhatsApp 8,4:1 ; `#44566E` sur crème 6,5:1.
+**Interdit : texte blanc ou crème sur corail (2,5:1).** Texte des boutons = `--navy-900`.
+Le logo garde ses couleurs d'origine (pétrole/cyan), posé sur un anneau crème.
 
-- Beaucoup de blanc. Une seule famille typographique, deux graisses.
+- Une seule famille typographique (Lexend, auto-hébergée), deux graisses (400/700).
 - Mouvement : apparition douce des sections au défilement (IntersectionObserver),
-  transitions courtes sur les boutons. Rien qui bouge en continu, rien qui retarde la lecture.
+  cartes de prestations en cascade avec tracé des icônes, léger zoom unique de la photo
+  du héros, transitions courtes sur les boutons. Rien qui bouge en continu, rien qui retarde la lecture.
 - Mode sombre facultatif ; s'il existe, il réutilise les mêmes variables.
 - Logo : redessin **fidèle** en SVG (anneau pétrole, disque cyan, croix bleue et blanche,
   forme blanche incurvée, « CABINET DE SOINS » en arc, « I.V.A » en bas). À valider par la
@@ -94,19 +99,21 @@ Contrastes vérifiés : `#034562`/blanc 10,34:1 ; `#044E74`/blanc 8,95:1 ;
 /
 ├─ index.html            accueil (une page, ancres)
 ├─ verif.html            vérification d'attestation
+├─ en/                   version anglaise (index.html, verif.html), même structure
 ├─ src/
 │  ├─ main.ts            menu mobile, animations, année du footer
 │  ├─ verif.ts           lecture du code (#hash ou saisie), fetch v/<CODE>.json, 4 états
 │  ├─ config.ts          nom, téléphones, WhatsApp, domaine : une seule source
+│  ├─ langue.ts          langue de la page, bouton FR/EN (garde le #hash)
 │  └─ styles/            tokens.css, base.css, components.css
 ├─ public/
 │  ├─ img/               images optimisées, logo.svg, favicons
 │  ├─ v/                 (ignoré par Git) attestations JSON
 │  └─ robots.txt, sitemap.xml
-└─ vite.config.ts        build multi-pages (index + verif)
+└─ vite.config.ts        build multi-pages (index + verif, en fr et en)
 ```
 
-Composants : en-tête collant avec bouton « Appeler » ; héros (24h/24, Appeler, WhatsApp) ;
+Composants : en-tête collant avec bouton « Appeler » et bouton de langue FR/EN ; héros (24h/24, Appeler, WhatsApp) ;
 bande d'autorisation MINSANTÉ ; grille des prestations ; formation + encart vérification ;
 vie du cabinet (galerie) ; contact + carte ; pied de page ; **bouton WhatsApp flottant**.
 
