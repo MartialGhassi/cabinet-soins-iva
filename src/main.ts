@@ -1,60 +1,120 @@
-import './style.css'
-import heroImg from './assets/hero.png'
-import typescriptLogo from './assets/typescript.svg'
-import viteLogo from './assets/vite.svg'
-import { setupCounter } from './counter.ts'
+// Page d'accueil : menu mobile, apparition des sections, animation des prestations, carte à la demande, année du footer.
+// Le contenu est déjà dans le HTML : ce script n'ajoute que du confort.
+// Si JS est désactivé ou plante, la page reste complète et utilisable.
+import '@fontsource/lexend/latin-400.css';
+import '@fontsource/lexend/latin-700.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/components.css';
+import { initChangementLangue, t } from './langue.ts';
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${typescriptLogo}" class="framework" alt="TypeScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.ts</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+const reduitMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<div class="ticks"></div>
+/* ---------- Menu mobile ---------- */
+function initMenu(): void {
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const bouton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  if (!header || !bouton) return;
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://www.typescriptlang.org" target="_blank">
-          <img class="button-icon" src="${typescriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+  header.classList.add('has-menu');
+  bouton.hidden = false;
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+  const ouvrir = (ouvert: boolean): void => {
+    header.classList.toggle('is-open', ouvert);
+    bouton.setAttribute('aria-expanded', String(ouvert));
+  };
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+  bouton.addEventListener('click', () => ouvrir(!header.classList.contains('is-open')));
+  // Un lien choisi referme le menu.
+  header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => ouvrir(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) {
+      ouvrir(false);
+      bouton.focus();
+    }
+  });
+}
+
+/* ---------- Apparition douce au défilement ---------- */
+// On ne masque que les sections encore sous l'écran au chargement :
+// rien de ce qui est déjà visible ne clignote, rien n'est caché sans JS.
+function initApparition(): void {
+  if (reduitMouvement || !('IntersectionObserver' in window)) return;
+
+  const observateur = new IntersectionObserver(
+    (entrees) => {
+      for (const entree of entrees) {
+        if (!entree.isIntersecting) continue;
+        entree.target.classList.replace('reveal-pending', 'reveal-done');
+        observateur.unobserve(entree.target);
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+
+  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      el.classList.add('reveal-pending');
+      observateur.observe(el);
+    }
+  });
+}
+
+/* ---------- Prestations : cartes en cascade + tracé des icônes ---------- */
+// Comme pour l'apparition : rien n'est masqué sans JS, ni si la grille est déjà à l'écran.
+function initCartes(): void {
+  const grille = document.querySelector<HTMLElement>('[data-anim-cards]');
+  if (!grille || reduitMouvement || !('IntersectionObserver' in window)) return;
+  if (grille.getBoundingClientRect().top < window.innerHeight) return;
+
+  grille.querySelectorAll<HTMLElement>('.card').forEach((carte, i) => {
+    carte.style.setProperty('--i', String(i)); // décalage de la cascade
+    // pathLength=1 : chaque trait d'icône mesure « 1 », ce qui permet de le dessiner en CSS.
+    carte.querySelectorAll('.card__icon svg > *').forEach((forme) => forme.setAttribute('pathLength', '1'));
+  });
+  grille.classList.add('anim-pending');
+
+  const observateur = new IntersectionObserver(
+    ([entree]) => {
+      if (!entree?.isIntersecting) return;
+      grille.classList.replace('anim-pending', 'anim-in');
+      observateur.disconnect();
+    },
+    { rootMargin: '0px 0px -15% 0px' },
+  );
+  observateur.observe(grille);
+}
+
+/* ---------- Carte Google Maps chargée à la demande ---------- */
+function initCarte(): void {
+  const conteneur = document.querySelector<HTMLElement>('[data-map]');
+  const bouton = document.querySelector<HTMLButtonElement>('[data-map-button]');
+  const src = conteneur?.dataset.src;
+  if (!conteneur || !bouton || !src) return;
+
+  bouton.hidden = false;
+  bouton.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.className = 'map__frame';
+    iframe.src = src;
+    iframe.title = t('Carte : situation du cabinet à Douala', 'Map: location of the clinic in Douala');
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    conteneur.append(iframe);
+    bouton.hidden = true; // la carte est affichée : le bouton n'a plus d'utilité
+    iframe.scrollIntoView({ behavior: reduitMouvement ? 'auto' : 'smooth', block: 'center' });
+  });
+}
+
+/* ---------- Année du pied de page ---------- */
+function initAnnee(): void {
+  const annee = String(new Date().getFullYear());
+  document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = annee));
+}
+
+initMenu();
+initChangementLangue();
+initApparition();
+initCartes();
+initCarte();
+initAnnee();
