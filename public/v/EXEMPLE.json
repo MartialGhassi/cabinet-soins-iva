@@ -1,0 +1,11 @@
+{
+  "code": "EXEMPLE",
+  "exemple": true,
+  "type": "Attestation de fin de formation (exemple fictif)",
+  "beneficiaire": "Exemple FICTIF",
+  "naissance": "01/01/2000 à Douala",
+  "formation": "Assistant(e) en cabinet médical",
+  "periode": "Janvier 2026 – juin 2026",
+  "delivree": "30/06/2026 à Douala",
+  "signataire": "Signataire fictif"
+}
