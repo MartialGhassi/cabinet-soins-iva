@@ -1,0 +1,28 @@
+  # Render Blueprint (https://render.com/docs/blueprint-spec)
+# Site statique : build Vite, publication du dossier dist.
+services:
+  - type: web
+    name: cabinetdesoinsiva
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      # Attestations réelles : Secret Files Render (<CODE>.json), copiées au build par
+      # scripts/attestations.mjs. Si aucune n'est trouvée, le build échoue (QR imprimés).
+      - key: ATTESTATIONS_OBLIGATOIRES
+        value: "1"
+    headers:
+      # Attestations : jamais indexées, jamais mises en cache (une correction doit être visible tout de suite)
+      - path: /v/*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /v/*
+        name: Cache-Control
+        value: no-cache
+      # Page de vérification : jamais indexée
+      - path: /verif.html
+        name: X-Robots-Tag
+        value: noindex
+      - path: /en/verif.html
+        name: X-Robots-Tag
+        value: noindex

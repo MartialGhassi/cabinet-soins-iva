@@ -1,0 +1,55 @@
+/* Palette tirée du logo (décision de Marxs, 08/12/2026), remplace marine/crème/corail :
+     60 % papier       : fond clair chaud, cartes blanches
+     30 % pétrole      : en-tête, héros, encart de vérification, contact, pied de page
+     10 % cyan         : accents (boutons sur fond sombre, pastilles, filets)
+   Exception : WhatsApp garde son vert (#25D366), seule couleur chaude du site.
+
+   Boutons : pétrole plein (texte blanc) sur fond clair, cyan (texte encre) sur fond sombre.
+
+   Contrastes vérifiés (WCAG 2.x) :
+     encre #032A38 sur papier ............ 13,7:1    sur blanc ........ 15,1:1
+     gris #4B6069 sur papier ............. 6,0:1     sur blanc ........ 6,6:1
+     blanc sur pétrole #043E52 ........... 11,6:1    sur #0B5268 ...... 8,7:1
+     #B9D3DC sur pétrole ................. 7,4:1     sur #0B5268 ...... 5,5:1
+     encre sur cyan #6FC4DE .............. 7,6:1     encre sur vert ... 7,6:1
+     pétrole sur cyan clair #DDF0F6 ...... 9,8:1
+   INTERDIT : texte blanc sur cyan ou sur vert WhatsApp (< 3:1). */
+:root {
+  /* 30 % — pétrole (anneau du logo) */
+  --ink: #032A38;          /* texte sur fond clair */
+  --petrol: #043E52;       /* surfaces sombres */
+  --petrol-raised: #0B5268;/* surfaces posées sur le pétrole */
+  --on-dark-mute: #B9D3DC; /* texte secondaire sur pétrole */
+
+  /* 10 % — cyan (disque du logo) */
+  --cyan: #6FC4DE;
+  --cyan-hover: #8DD2E7;
+  --cyan-100: #DDF0F6;     /* pastilles d'icônes sur fond clair */
+
+  /* 60 % — papier */
+  --paper: #F7F4EE;
+  --white: #FFFFFF;
+  --line: #E3DDD2;         /* filets, bordures sur fond clair */
+  --ink-mute: #4B6069;     /* texte secondaire sur fond clair */
+
+  /* Hors palette, à usage précis */
+  --whatsapp: #25D366;
+  --whatsapp-hover: #4ade84;
+  --ok: #137a43;           /* verdicts de verif.html */
+  --bad: #b3261e;
+
+  /* Couleur du contour de focus : pétrole sur fond clair, cyan sur fond sombre (.on-dark) */
+  --focus: var(--petrol);
+
+  --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --w-normal: 400;
+  --w-bold: 700;
+
+  --radius: 16px;
+  --radius-lg: 24px;
+  --tap: 48px;             /* cible tactile minimale */
+  --header-h: 72px;
+  --wrap: 1180px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: 0 20px 40px -28px rgb(3 42 56 / .45);
+}

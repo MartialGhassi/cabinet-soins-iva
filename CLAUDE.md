@@ -33,7 +33,7 @@ Règle : toute information importante est atteignable en **un tap** depuis l'acc
 - Nom affiché : **Cabinet de soins I.V.A** (avec points, comme sur le logo).
   Graphie à faire confirmer par la cliente ; centraliser le nom dans une constante.
 - Horaires : **ouvert 24h/24** (deux équipes, jour et nuit). 7j/7 à confirmer.
-- Téléphone / WhatsApp : **+237 695 96 88 35** (WhatsApp : `https://wa.me/237695968835`).
+- Téléphone / WhatsApp : **+237 695 96 88 35** (WhatsApp : `https://api.whatsapp.com/send/?phone=237695968835`, lien direct, sans la redirection de `wa.me`).
 - Second numéro : +237 677 97 91 30 (libellé « fixe » à vérifier).
 - E-mail : cabinetdesoinsiva@gmail.com
 - Adresse : entre le pont Bonabassem et Sable Bonabo, Bépanda TSF, Deido, Douala.
@@ -61,26 +61,33 @@ Règle : toute information importante est atteignable en **un tap** depuis l'acc
 
 ## 5. Système de design
 
-Palette tirée des pixels du logo (pétrole-turquoise, **pas** le bleu roi de l'ancien site) :
+**Palette tirée du logo (décision de Marxs, 08/12/2026)** — remplace marine/crème/corail
+(05/12). Pétrole + cyan du logo sur papier clair ; source : `src/styles/tokens.css`.
 
 ```css
 :root{
-  --petrol-900:#043E52;  /* pied de page, ombres       */
-  --petrol-800:#034562;  /* couleur principale, titres */
-  --blue-700:#044E74;    /* boutons pleins, liens      */
-  --blue-500:#30769A;    /* états secondaires          */
-  --cyan-300:#6FC4DE;    /* fonds de section           */
-  --sun:#F2B632;         /* accent unique : Appeler, WhatsApp */
+  /* 60 % papier : prestations, galerie, page de vérification (formation : blanc) */
+  --paper:#F7F4EE; --white:#FFFFFF; --line:#E3DDD2; --ink-mute:#4B6069;
+  /* 30 % pétrole : en-tête, héros, pilier Hospitalisation, encart de vérification,
+     contact, pied de page (classe .on-dark) */
+  --ink:#032A38; --petrol:#043E52; --petrol-raised:#0B5268; --on-dark-mute:#B9D3DC;
+  /* 10 % cyan : boutons sur fond sombre, pastilles d'icônes, filets */
+  --cyan:#6FC4DE; --cyan-100:#DDF0F6;
+  /* Exception : WhatsApp garde son vert, seule couleur chaude du site */
+  --whatsapp:#25D366;
 }
 ```
 
-Contrastes vérifiés : `#034562`/blanc 10,34:1 ; `#044E74`/blanc 8,95:1 ;
-`#034562` sur `#6FC4DE` 5,23:1 ; `#034562` sur `#F2B632` 5,67:1.
-**Interdit : texte blanc sur `--sun` (1,82:1).** Texte sur ambre = `--petrol-800`.
+Boutons : pétrole plein + texte blanc sur fond clair (11,6:1) ; cyan + texte `--ink` sur
+fond sombre (7,6:1) ; vert WhatsApp + texte `--ink` (7,6:1).
+Autres contrastes : encre/papier 13,7:1 ; `#4B6069`/papier 6,0:1 ; `#B9D3DC`/pétrole 7,4:1.
+**Interdit : texte blanc sur cyan ou sur vert WhatsApp (< 3:1).**
+Le logo garde ses couleurs d'origine, posé sur un anneau blanc.
 
-- Beaucoup de blanc. Une seule famille typographique, deux graisses.
-- Mouvement : apparition douce des sections au défilement (IntersectionObserver),
-  transitions courtes sur les boutons. Rien qui bouge en continu, rien qui retarde la lecture.
+- Une seule famille typographique (Lexend, auto-hébergée), deux graisses (400/700).
+- Mouvement : léger zoom unique de la photo du héros, transitions courtes sur les
+  boutons. **Pas d'apparition au défilement ni d'animation de cartes** (retirées le
+  08/12/2026 : le contenu doit être visible tout de suite). Rien qui bouge en continu.
 - Mode sombre facultatif ; s'il existe, il réutilise les mêmes variables.
 - Logo : redessin **fidèle** en SVG (anneau pétrole, disque cyan, croix bleue et blanche,
   forme blanche incurvée, « CABINET DE SOINS » en arc, « I.V.A » en bas). À valider par la
@@ -94,19 +101,21 @@ Contrastes vérifiés : `#034562`/blanc 10,34:1 ; `#044E74`/blanc 8,95:1 ;
 /
 ├─ index.html            accueil (une page, ancres)
 ├─ verif.html            vérification d'attestation
+├─ en/                   version anglaise (index.html, verif.html), même structure
 ├─ src/
 │  ├─ main.ts            menu mobile, animations, année du footer
 │  ├─ verif.ts           lecture du code (#hash ou saisie), fetch v/<CODE>.json, 4 états
 │  ├─ config.ts          nom, téléphones, WhatsApp, domaine : une seule source
+│  ├─ langue.ts          langue de la page, bouton FR/EN (garde le #hash)
 │  └─ styles/            tokens.css, base.css, components.css
 ├─ public/
 │  ├─ img/               images optimisées, logo.svg, favicons
 │  ├─ v/                 (ignoré par Git) attestations JSON
 │  └─ robots.txt, sitemap.xml
-└─ vite.config.ts        build multi-pages (index + verif)
+└─ vite.config.ts        build multi-pages (index + verif, en fr et en)
 ```
 
-Composants : en-tête collant avec bouton « Appeler » ; héros (24h/24, Appeler, WhatsApp) ;
+Composants : en-tête collant avec bouton « Appeler » et bouton de langue FR/EN ; héros (24h/24, Appeler, WhatsApp) ;
 bande d'autorisation MINSANTÉ ; grille des prestations ; formation + encart vérification ;
 vie du cabinet (galerie) ; contact + carte ; pied de page ; **bouton WhatsApp flottant**.
 
