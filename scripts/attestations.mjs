@@ -7,8 +7,8 @@
 //   2. racine du projet        Render y copie aussi les Secret Files (services non Docker)
 //   3. attestations-privees/   dossier local du développeur (ignoré par Git)
 //   4. $ATTESTATIONS_DIR       dossier au choix (facultatif)
-// Seuls les fichiers nommés <CODE>.json (8 caractères A-Z/0-9, ex. 4E9DR8RH.json) sont lus :
-// exactement ce que produit outil-attestations.html, à coller tel quel dans Render.
+// Seuls les fichiers nommés <CODE>.json ou attestation-<CODE>.json (CODE = 8 caractères
+// A-Z/0-9) sont lus. Dans Render, nommer le Secret File attestation-<CODE>.json.
 //
 // Si ATTESTATIONS_OBLIGATOIRES=1 (réglé dans render.yaml) et qu'aucune attestation
 // n'est trouvée, le build échoue : mieux vaut garder l'ancienne version en ligne que
@@ -18,7 +18,10 @@ import { join, resolve } from 'node:path';
 
 const RACINE = resolve(import.meta.dirname, '..');
 const DESTINATION = join(RACINE, 'public', 'v');
-const NOM_VALIDE = /^[A-Z0-9]{8}\.json$/;
+// Render exige qu'un Secret File commence par une lettre : « 4E9DR8RH.json » y est refusé.
+// On accepte donc aussi le préfixe « attestation- » (attestation-4E9DR8RH.json) ; le fichier
+// publié reste v/<CODE>.json : l'adresse des QR codes imprimés ne change pas.
+const NOM_VALIDE = /^(?:attestation-)?([A-Z0-9]{8})\.json$/;
 const CHAMPS_OBLIGATOIRES = ['code', 'type', 'beneficiaire', 'formation', 'periode', 'delivree'];
 
 const sources = [
@@ -30,7 +33,7 @@ const sources = [
 
 /** Lit et contrôle un fichier ; renvoie le texte JSON normalisé, ou lève une erreur claire. */
 function lire(chemin, nomFichier) {
-  const code = nomFichier.slice(0, 8);
+  const code = NOM_VALIDE.exec(nomFichier)[1];
   let data;
   try {
     data = JSON.parse(readFileSync(chemin, 'utf8'));
