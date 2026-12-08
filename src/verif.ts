@@ -122,6 +122,32 @@ async function verifier(saisie: string): Promise<void> {
   if (d.exemple === true) bloc.querySelector<HTMLElement>('[data-demo]')!.hidden = false;
 }
 
+/* ---------- Fermer un message d'erreur (croix rouge, ou touche Échap) ---------- */
+function fermerMessage(): void {
+  if (!sortie.querySelector('[data-close]')) return;
+  sortie.replaceChildren();
+  // Le code refusé ne doit pas revenir au rechargement de la page.
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  champ.focus();
+}
+sortie.addEventListener('click', (e) => {
+  if ((e.target as Element).closest('[data-close]')) fermerMessage();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') fermerMessage();
+});
+
+/* ---------- Bouton « Retour » ----------
+   Venu d'une page du site : on revient exactement où l'on était (historique).
+   Venu d'un QR code ou d'un lien extérieur : le lien mène à l'accueil. */
+document.querySelector<HTMLAnchorElement>('[data-back]')?.addEventListener('click', (e) => {
+  const depuisLeSite = document.referrer !== '' && new URL(document.referrer).origin === location.origin;
+  if (depuisLeSite && history.length > 1) {
+    e.preventDefault();
+    history.back();
+  }
+});
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   void verifier(champ.value);
