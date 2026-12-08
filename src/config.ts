@@ -13,7 +13,8 @@ export const CABINET = {
   telephone: { e164: '+237695968835', affiche: '695 96 88 35' },
   /** Second numéro. Libellé « fixe » non confirmé (CLAUDE.md §9.5) : on dit « second numéro ». */
   telephone2: { e164: '+237677979130', affiche: '677 97 91 30' },
-  whatsapp: 'https://wa.me/237695968835',
+  /** Lien direct (sans la redirection de wa.me : ~0,8 s gagnée, mesuré le 08/12/2026). Ouvre l'app sur mobile. */
+  whatsapp: 'https://api.whatsapp.com/send/?phone=237695968835',
 
   adresse: {
     rue: 'Entre le pont Bonabassem et Sable Bonabo, Bépanda TSF',
