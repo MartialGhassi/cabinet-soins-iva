@@ -33,7 +33,7 @@ Règle : toute information importante est atteignable en **un tap** depuis l'acc
 - Nom affiché : **Cabinet de soins I.V.A** (avec points, comme sur le logo).
   Graphie à faire confirmer par la cliente ; centraliser le nom dans une constante.
 - Horaires : **ouvert 24h/24** (deux équipes, jour et nuit). 7j/7 à confirmer.
-- Téléphone / WhatsApp : **+237 695 96 88 35** (WhatsApp : `https://wa.me/237695968835`).
+- Téléphone / WhatsApp : **+237 695 96 88 35** (WhatsApp : `https://api.whatsapp.com/send/?phone=237695968835`, lien direct, sans la redirection de `wa.me`).
 - Second numéro : +237 677 97 91 30 (libellé « fixe » à vérifier).
 - E-mail : cabinetdesoinsiva@gmail.com
 - Adresse : entre le pont Bonabassem et Sable Bonabo, Bépanda TSF, Deido, Douala.
@@ -61,31 +61,33 @@ Règle : toute information importante est atteignable en **un tap** depuis l'acc
 
 ## 5. Système de design
 
-**Palette 60/30/10 (décision de Marxs, 05/12/2026)** — remplace l'ancienne palette
-pétrole/ambre. Bleu marine + crème + corail ; source : `src/styles/tokens.css`.
+**Palette tirée du logo (décision de Marxs, 08/12/2026)** — remplace marine/crème/corail
+(05/12). Pétrole + cyan du logo sur papier clair ; source : `src/styles/tokens.css`.
 
 ```css
 :root{
-  /* 60 % crème : prestations, formation, galerie, contact, page de vérification */
-  --cream:#F6EEDF; --cream-100:#FBF7EF; --cream-300:#E6D9C2; --cream-mute:#D3C8B4;
-  /* 30 % bleu marine : en-tête, héros, bande d'autorisation, pied de page */
-  --navy-900:#0B1F36; --navy-800:#12304F; --navy-700:#1C4268;
-  /* 10 % corail : UNIQUEMENT les boutons à cliquer */
-  --coral:#FF7B61;
-  /* Exception : WhatsApp garde son vert */
+  /* 60 % papier : prestations, galerie, page de vérification (formation : blanc) */
+  --paper:#F7F4EE; --white:#FFFFFF; --line:#E3DDD2; --ink-mute:#4B6069;
+  /* 30 % pétrole : en-tête, héros, pilier Hospitalisation, encart de vérification,
+     contact, pied de page (classe .on-dark) */
+  --ink:#032A38; --petrol:#043E52; --petrol-raised:#0B5268; --on-dark-mute:#B9D3DC;
+  /* 10 % cyan : boutons sur fond sombre, pastilles d'icônes, filets */
+  --cyan:#6FC4DE; --cyan-100:#DDF0F6;
+  /* Exception : WhatsApp garde son vert, seule couleur chaude du site */
   --whatsapp:#25D366;
 }
 ```
 
-Contrastes vérifiés : crème/marine 14,4:1 ; marine sur corail 6,5:1 ; marine sur vert
-WhatsApp 8,4:1 ; `#44566E` sur crème 6,5:1.
-**Interdit : texte blanc ou crème sur corail (2,5:1).** Texte des boutons = `--navy-900`.
-Le logo garde ses couleurs d'origine (pétrole/cyan), posé sur un anneau crème.
+Boutons : pétrole plein + texte blanc sur fond clair (11,6:1) ; cyan + texte `--ink` sur
+fond sombre (7,6:1) ; vert WhatsApp + texte `--ink` (7,6:1).
+Autres contrastes : encre/papier 13,7:1 ; `#4B6069`/papier 6,0:1 ; `#B9D3DC`/pétrole 7,4:1.
+**Interdit : texte blanc sur cyan ou sur vert WhatsApp (< 3:1).**
+Le logo garde ses couleurs d'origine, posé sur un anneau blanc.
 
 - Une seule famille typographique (Lexend, auto-hébergée), deux graisses (400/700).
-- Mouvement : apparition douce des sections au défilement (IntersectionObserver),
-  cartes de prestations en cascade avec tracé des icônes, léger zoom unique de la photo
-  du héros, transitions courtes sur les boutons. Rien qui bouge en continu, rien qui retarde la lecture.
+- Mouvement : léger zoom unique de la photo du héros, transitions courtes sur les
+  boutons. **Pas d'apparition au défilement ni d'animation de cartes** (retirées le
+  08/12/2026 : le contenu doit être visible tout de suite). Rien qui bouge en continu.
 - Mode sombre facultatif ; s'il existe, il réutilise les mêmes variables.
 - Logo : redessin **fidèle** en SVG (anneau pétrole, disque cyan, croix bleue et blanche,
   forme blanche incurvée, « CABINET DE SOINS » en arc, « I.V.A » en bas). À valider par la

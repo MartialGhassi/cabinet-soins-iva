@@ -31,3 +31,5 @@ public/v/*
 # Source locale des attestations réelles (copiées dans public/v/ au build) : jamais dans Git
 attestations-privees/
 .env
+# Photos sources (originaux lourds, aperçus sous licence) : seules les versions WebP de public/img/ sont versionnées
+_sources-photos/

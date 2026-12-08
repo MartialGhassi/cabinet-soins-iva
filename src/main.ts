@@ -1,4 +1,5 @@
-// Page d'accueil : menu mobile, apparition des sections, animation des prestations, carte à la demande, année du footer.
+// Page d'accueil : menu mobile, carte à la demande, année du footer.
+// Pas d'animation au défilement : le contenu est visible tout de suite (décision du 08/12/2026).
 // Le contenu est déjà dans le HTML : ce script n'ajoute que du confort.
 // Si JS est désactivé ou plante, la page reste complète et utilisable.
 import '@fontsource/lexend/latin-400.css';
@@ -35,56 +36,6 @@ function initMenu(): void {
   });
 }
 
-/* ---------- Apparition douce au défilement ---------- */
-// On ne masque que les sections encore sous l'écran au chargement :
-// rien de ce qui est déjà visible ne clignote, rien n'est caché sans JS.
-function initApparition(): void {
-  if (reduitMouvement || !('IntersectionObserver' in window)) return;
-
-  const observateur = new IntersectionObserver(
-    (entrees) => {
-      for (const entree of entrees) {
-        if (!entree.isIntersecting) continue;
-        entree.target.classList.replace('reveal-pending', 'reveal-done');
-        observateur.unobserve(entree.target);
-      }
-    },
-    { rootMargin: '0px 0px -10% 0px' },
-  );
-
-  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-    if (el.getBoundingClientRect().top > window.innerHeight) {
-      el.classList.add('reveal-pending');
-      observateur.observe(el);
-    }
-  });
-}
-
-/* ---------- Prestations : cartes en cascade + tracé des icônes ---------- */
-// Comme pour l'apparition : rien n'est masqué sans JS, ni si la grille est déjà à l'écran.
-function initCartes(): void {
-  const grille = document.querySelector<HTMLElement>('[data-anim-cards]');
-  if (!grille || reduitMouvement || !('IntersectionObserver' in window)) return;
-  if (grille.getBoundingClientRect().top < window.innerHeight) return;
-
-  grille.querySelectorAll<HTMLElement>('.card').forEach((carte, i) => {
-    carte.style.setProperty('--i', String(i)); // décalage de la cascade
-    // pathLength=1 : chaque trait d'icône mesure « 1 », ce qui permet de le dessiner en CSS.
-    carte.querySelectorAll('.card__icon svg > *').forEach((forme) => forme.setAttribute('pathLength', '1'));
-  });
-  grille.classList.add('anim-pending');
-
-  const observateur = new IntersectionObserver(
-    ([entree]) => {
-      if (!entree?.isIntersecting) return;
-      grille.classList.replace('anim-pending', 'anim-in');
-      observateur.disconnect();
-    },
-    { rootMargin: '0px 0px -15% 0px' },
-  );
-  observateur.observe(grille);
-}
-
 /* ---------- Carte Google Maps chargée à la demande ---------- */
 function initCarte(): void {
   const conteneur = document.querySelector<HTMLElement>('[data-map]');
@@ -92,8 +43,12 @@ function initCarte(): void {
   const src = conteneur?.dataset.src;
   if (!conteneur || !bouton || !src) return;
 
+  // La note « Google Maps peut déposer des cookies » n'a de sens qu'avec le bouton.
+  const note = document.querySelector<HTMLElement>('[data-map-note]');
   bouton.hidden = false;
+  if (note) note.hidden = false;
   bouton.addEventListener('click', () => {
+    if (note) note.hidden = true;
     const iframe = document.createElement('iframe');
     iframe.className = 'map__frame';
     iframe.src = src;
@@ -114,7 +69,5 @@ function initAnnee(): void {
 
 initMenu();
 initChangementLangue();
-initApparition();
-initCartes();
 initCarte();
 initAnnee();

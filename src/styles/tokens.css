@@ -1,48 +1,55 @@
-/* Palette 60 / 30 / 10 (décision de Marxs, 05/12/2026) :
-     60 % crème        : prestations, formation, galerie, contact, page de vérification
-     30 % bleu marine  : en-tête, héros, bande d'autorisation, pied de page,
-                         carte « Hospitalisation », encart de vérification, pastilles d'icônes
-     10 % corail       : UNIQUEMENT les boutons à cliquer
-   Exception demandée : WhatsApp garde son vert (#25D366).
+/* Palette tirée du logo (décision de Marxs, 08/12/2026), remplace marine/crème/corail :
+     60 % papier       : fond clair chaud, cartes blanches
+     30 % pétrole      : en-tête, héros, encart de vérification, contact, pied de page
+     10 % cyan         : accents (boutons sur fond sombre, pastilles, filets)
+   Exception : WhatsApp garde son vert (#25D366), seule couleur chaude du site.
 
-   Contrastes vérifiés (WCAG) :
-     crème #F6EEDF sur marine #0B1F36 ........ 14,4:1
-     crème atténuée #D3C8B4 sur #12304F ....... 8,1:1
-     marine #0B1F36 sur corail #FF7B61 ........ 6,5:1   ← texte des boutons
-     gris-marine #44566E sur crème ............ 6,5:1
-     marine #0B1F36 sur vert #25D366 .......... 8,4:1
-   INTERDIT : texte blanc ou crème sur corail (2,5:1). */
+   Boutons : pétrole plein (texte blanc) sur fond clair, cyan (texte encre) sur fond sombre.
+
+   Contrastes vérifiés (WCAG 2.x) :
+     encre #032A38 sur papier ............ 13,7:1    sur blanc ........ 15,1:1
+     gris #4B6069 sur papier ............. 6,0:1     sur blanc ........ 6,6:1
+     blanc sur pétrole #043E52 ........... 11,6:1    sur #0B5268 ...... 8,7:1
+     #B9D3DC sur pétrole ................. 7,4:1     sur #0B5268 ...... 5,5:1
+     encre sur cyan #6FC4DE .............. 7,6:1     encre sur vert ... 7,6:1
+     pétrole sur cyan clair #DDF0F6 ...... 9,8:1
+   INTERDIT : texte blanc sur cyan ou sur vert WhatsApp (< 3:1). */
 :root {
-  /* 30 % — bleu marine */
-  --navy-900: #0B1F36;
-  --navy-800: #12304F;
-  --navy-700: #1C4268;   /* surfaces posées sur le marine */
+  /* 30 % — pétrole (anneau du logo) */
+  --ink: #032A38;          /* texte sur fond clair */
+  --petrol: #043E52;       /* surfaces sombres */
+  --petrol-raised: #0B5268;/* surfaces posées sur le pétrole */
+  --on-dark-mute: #B9D3DC; /* texte secondaire sur pétrole */
 
-  /* 60 % — crème */
-  --cream: #F6EEDF;
-  --cream-100: #FBF7EF;  /* cartes sur fond crème */
-  --cream-300: #E6D9C2;  /* filets, bordures */
-  --cream-mute: #D3C8B4; /* texte secondaire sur marine */
+  /* 10 % — cyan (disque du logo) */
+  --cyan: #6FC4DE;
+  --cyan-hover: #8DD2E7;
+  --cyan-100: #DDF0F6;     /* pastilles d'icônes sur fond clair */
 
-  /* 10 % — corail : boutons seulement */
-  --coral: #FF7B61;
-  --coral-hover: #FF927C;
+  /* 60 % — papier */
+  --paper: #F7F4EE;
+  --white: #FFFFFF;
+  --line: #E3DDD2;         /* filets, bordures sur fond clair */
+  --ink-mute: #4B6069;     /* texte secondaire sur fond clair */
 
   /* Hors palette, à usage précis */
   --whatsapp: #25D366;
-  --ink-mute: #44566E;   /* texte secondaire sur crème */
-  --ok: #137a43;         /* verdicts de verif.html */
+  --whatsapp-hover: #4ade84;
+  --ok: #137a43;           /* verdicts de verif.html */
   --bad: #b3261e;
+
+  /* Couleur du contour de focus : pétrole sur fond clair, cyan sur fond sombre (.on-dark) */
+  --focus: var(--petrol);
 
   --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --w-normal: 400;
   --w-bold: 700;
 
-  --radius: 18px;
-  --radius-lg: 28px;
-  --tap: 48px;           /* cible tactile minimale */
+  --radius: 16px;
+  --radius-lg: 24px;
+  --tap: 48px;             /* cible tactile minimale */
   --header-h: 72px;
   --wrap: 1180px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --shadow: 0 22px 44px -26px rgb(11 31 54 / .55);
+  --shadow: 0 20px 40px -28px rgb(3 42 56 / .45);
 }
