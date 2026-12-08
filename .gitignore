@@ -28,3 +28,6 @@ _reference/
 # Attestations réelles : jamais dans Git
 public/v/*
 !public/v/EXEMPLE.json
+# Source locale des attestations réelles (copiées dans public/v/ au build) : jamais dans Git
+attestations-privees/
+.env
