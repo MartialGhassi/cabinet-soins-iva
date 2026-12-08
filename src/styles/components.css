@@ -171,6 +171,7 @@
 .hero {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   background: var(--paper);
 }
@@ -238,6 +239,7 @@
 .hero__cta .btn--lg { min-height: 60px; font-size: 1.12rem; }
 /* Le texte d'un bouton ne se coupe jamais : s'il manque de place, le bouton passe à la ligne entier */
 .hero__cta .btn { flex: 1 1 auto; white-space: nowrap; }
+@media (max-width: 420px) { .hero__cta .btn { white-space: normal; text-align: center; } .hero__cta .btn--lg { font-size: 1.02rem; padding-inline: 16px; } }
 
 .hero__addr { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: .95rem; }
 .hero__addr svg { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--petrol); }
@@ -296,7 +298,10 @@
   color: var(--ink-mute);
   font-size: .92rem;
 }
-.official dl div { display: flex; gap: 6px; align-items: center; }
+.official dl div { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: center; min-width: 0; }
+/* Le numéro d'arrêté n'a aucune espace : sans cela, il dépasse de l'écran sur mobile
+   et rend toute la page plus large que l'écran (bande vide à droite). */
+.official dd, .site-footer p { min-width: 0; overflow-wrap: anywhere; }
 .official__pin { width: 18px; height: 18px; flex: none; color: var(--petrol); }
 .official dt::after { content: " :"; }
 .official dd { margin: 0; color: var(--ink); }
@@ -553,6 +558,7 @@
 .verif-form label { flex-basis: 100%; font-weight: var(--w-bold); }
 .verif-form input {
   flex: 1 1 220px;
+  min-width: 0;
   min-height: 56px;
   padding: 10px 16px;
   border: 2px solid var(--petrol);

@@ -77,6 +77,8 @@ export const jetonsHtml: Record<string, string> = {
   adresseEn: `${CABINET.adresse.rueEn}, ${CABINET.adresse.quartier}, ${CABINET.adresse.ville}`,
   bp: `BP ${CABINET.adresse.bp} ${CABINET.adresse.ville}`,
   carte: CABINET.carte,
-  arrete: CABINET.arrete,
+  // Pour l'affichage : « N° » reste collé au numéro (espace insécable) et la ligne peut se
+  // couper après chaque « / » (espace sans largeur, invisible), sinon il dépasse sur mobile.
+  arrete: CABINET.arrete.replace('N° ', 'N°\u00A0').replaceAll('/', '/\u200B'),
   jsonLd: jsonLd(),
 };
